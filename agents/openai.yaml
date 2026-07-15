@@ -1,0 +1,4 @@
+interface:
+  display_name: "H Cluster Workflow"
+  short_description: "Operate offline GPU jobs on H Cluster safely"
+  default_prompt: "Use $h-cluster-workflow to prepare, submit, monitor, and diagnose this H Cluster GPU workload."

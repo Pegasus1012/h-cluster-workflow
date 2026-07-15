@@ -1,0 +1,45 @@
+{
+  "config_version": 1,
+  "hosts": {
+    "example-host": {
+      "ssh_argv": ["ssh", "-CAXY", "<ssh-target>"],
+      "project": "example-group"
+    }
+  },
+  "groups": {
+    "example-group": {
+      "charged_group": "<gpu-quota-group>",
+      "namespace": "<rjob-namespace>",
+      "private_machine": "group"
+    }
+  },
+  "mounts": {
+    "example-user-storage": {
+      "source": "gpfs://<filesystem>/<user-volume>",
+      "target": "/mnt/<user-mount-target>"
+    },
+    "example-shared-storage": {
+      "source": "gpfs://<filesystem>/<shared-volume>",
+      "target": "/mnt/<shared-mount-target>"
+    }
+  },
+  "images": {
+    "example-image": {
+      "uri": "<container-image-uri>"
+    }
+  },
+  "projects": {
+    "example-project": {
+      "host": "example-host",
+      "group": "example-group",
+      "image": "example-image",
+      "workdir": "/mnt/<project-workdir>",
+      "mounts": ["example-user-storage", "example-shared-storage"],
+      "default_gpu": 1,
+      "default_cpu": 8,
+      "default_memory_mib": 16000,
+      "replicas": 1,
+      "wandb_dir": "/mnt/<wandb-directory>"
+    }
+  }
+}
